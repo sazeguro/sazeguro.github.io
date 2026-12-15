@@ -9,7 +9,7 @@ platforms: Android
 status: 준비 중
 # 아래는 준비되면 채운다
 store_url:
-privacy_url:
+privacy_url: /dailylifelog/privacy/
 contact: sazeguro@gmail.com
 ---
 DailyLifeLog는 하루 동안 떠오른 생각, 찍은 사진, 쓴 돈을 하나의 기록으로 빠르게 남기는 앱입니다.

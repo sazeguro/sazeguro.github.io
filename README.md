@@ -20,7 +20,8 @@ app: dailylifelog   # 특정 앱 공지면 적고, 전체 공지면 이 줄을 �
 
 1. `_apps/앱이름.md`를 만듭니다. 주소는 `/앱이름/`이 됩니다. `_apps/dailylifelog.md`를 복사해 고치면 됩니다.
 2. 아이콘은 `assets/apps/앱이름/`에 넣고 `icon`에 경로를 적습니다.
-3. 개인정보처리방침은 `앱이름/privacy.md`에 쓰고, 앱 파일의 `privacy_url`에 `/앱이름/privacy/`를 적습니다.
+3. 개인정보처리방침은 `앱이름/privacy.md`에 쓰고, 앱 파일의 `privacy_url`에 `/앱이름/privacy/`를 적습니다. 본문이 이미 `# 제목`으로 시작하면 머리말에 `show_title: false`를 넣어 제목이 두 번 나오지 않게 합니다.
+   - DailyLifeLog 방침(`dailylifelog/privacy.md`)은 앱 저장소의 `tool/publish_privacy.sh`가 만듭니다. 이 파일은 직접 고치지 말고, 앱의 방침 본문을 고친 뒤 스크립트를 다시 실행합니다.
 
 ## 루트에 두는 파일
 
