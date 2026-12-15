@@ -1,0 +1,48 @@
+:root {
+  --bg: #fbfaf7; --fg: #22201c; --muted: #6b665d; --line: #e6e1d8;
+  --accent: #00745f; --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1d1b18; --fg: #ece8e1; --muted: #a39d92; --line: #36322c;
+          --accent: #5fd0b4; --card: #26231f; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+        "Malgun Gothic", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.site-title { font-weight: 700; color: var(--fg); }
+.site-header nav a { margin-left: 18px; color: var(--muted); }
+main { padding: 32px 20px 56px; }
+h1 { font-size: 1.7rem; line-height: 1.35; margin: 0 0 12px; }
+h2 { font-size: 1.2rem; margin: 36px 0 12px; }
+h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+.meta, small, time { color: var(--muted); }
+.intro p { color: var(--muted); margin-top: 0; }
+.app-list { list-style: none; padding: 0; display: grid; gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.app-list a { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 14px;
+              background: var(--card); border: 1px solid var(--line); color: var(--fg); }
+.app-list a:hover { text-decoration: none; border-color: var(--accent); }
+.app-list img, .app-icon { border-radius: 22%; flex: none; }
+.app-head { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+.app-head h1 { margin: 0; }
+.app-head p { margin: 2px 0; }
+.tagline { font-size: 1.05rem; }
+.notice-list { list-style: none; padding: 0; margin: 0; }
+.notice-list li { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.notice-list time { flex: none; font-variant-numeric: tabular-nums; }
+.notice-list .empty { color: var(--muted); }
+.links { padding-left: 1.2em; }
+.more, .back { margin-top: 16px; }
+.doc table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 20px 0 32px; }

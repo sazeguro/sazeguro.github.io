@@ -1,0 +1,10 @@
+<ul class="notice-list">
+  {% for post in include.posts limit: include.limit %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {% else %}
+  <li class="empty">아직 공지사항이 없습니다.</li>
+  {% endfor %}
+</ul>

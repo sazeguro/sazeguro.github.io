@@ -1,4 +1,28 @@
 ---
-layout: home
-# Index page
+layout: default
 ---
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section id="apps">
+  <h2>앱</h2>
+  <ul class="app-list">
+    {% assign apps = site.apps | sort: 'order' %}
+    {% for app in apps %}
+    <li>
+      <a href="{{ app.url | relative_url }}">
+        {% if app.icon %}<img src="{{ app.icon | relative_url }}" alt="" width="56" height="56">{% endif %}
+        <span><strong>{{ app.name }}</strong><br><small>{{ app.tagline }}</small></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>공지사항</h2>
+  {% include notice-list.html posts=site.posts limit=5 %}
+  <p class="more"><a href="{{ '/notices/' | relative_url }}">전체 보기 →</a></p>
+</section>

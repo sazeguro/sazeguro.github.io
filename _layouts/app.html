@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<article class="app">
+  <header class="app-head">
+    {% if page.icon %}<img class="app-icon" src="{{ page.icon | relative_url }}" alt="" width="96" height="96">{% endif %}
+    <div>
+      <h1>{{ page.name }}</h1>
+      <p class="tagline">{{ page.tagline }}</p>
+      <p class="meta">{{ page.platforms }}{% if page.status %} · {{ page.status }}{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="doc">{{ content }}</div>
+
+  <section>
+    <h2>안내</h2>
+    <ul class="links">
+      {% if page.store_url %}<li><a href="{{ page.store_url }}">Google Play에서 받기</a></li>{% endif %}
+      {% if page.privacy_url %}<li><a href="{{ page.privacy_url | relative_url }}">개인정보처리방침</a></li>{% endif %}
+      {% if page.contact %}<li>문의: <a href="mailto:{{ page.contact }}">{{ page.contact }}</a></li>{% endif %}
+    </ul>
+  </section>
+
+  {% assign notices = site.posts | where: 'app', page.slug %}
+  {% if notices.size > 0 %}
+  <section>
+    <h2>공지사항</h2>
+    {% include notice-list.html posts=notices limit=5 %}
+  </section>
+  {% endif %}
+</article>
