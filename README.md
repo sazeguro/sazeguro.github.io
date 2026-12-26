@@ -57,4 +57,14 @@ bundle exec jekyll serve
 
 브라우저에서 http://127.0.0.1:4000 을 엽니다. Windows에서는 첫 줄 대신 `bundle config set --local path vendor/bundle`을 씁니다.
 
-맥 기본 Ruby 2.6은 너무 오래됐습니다. Homebrew를 쓰는 Intel 맥이면 먼저 `export PATH=/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH`를 실행해 Homebrew에 든 Ruby를 쓸 수 있습니다.
+### 맥에서 Ruby가 2.6으로 나올 때
+
+macOS에 든 Ruby 2.6은 너무 오래됐고, 시스템 파일이라 업그레이드할 수 없습니다. Homebrew를 쓰는 Intel 맥이면 Homebrew가 자체로 쓰는 Ruby를 미리 보기 때만 잠깐 빌려 씁니다. 위 명령보다 먼저 실행합니다.
+
+```bash
+export PATH=/usr/local/Homebrew/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH
+```
+
+이 설정은 그 터미널 창에서만 적용됩니다. Homebrew를 업데이트하면 버전이 바뀔 수 있으므로 `~/.zshrc`에 넣어 기본 Ruby로 지정하지 않습니다. Apple Silicon 맥에서는 `brew install ruby`로 따로 설치해 쓰는 것이 낫습니다.
+
+실제 사이트는 GitHub Actions가 Ruby 3.3으로 만들므로, 컴퓨터의 Ruby 버전은 미리 보기에만 영향을 줍니다.
